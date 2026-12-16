@@ -1,0 +1,153 @@
+   29  git clone https://github.com/JacopoCarlon/dpdk.git
+   30  git pull
+   31  git log
+   32  cd dpdk/
+   33  git pull
+   34  git log 
+   35  git status
+   36  sudo meson setup --wipe -Dexamples=l2fwd,l3fwd,l3fwd-power -Denable_drivers=/net/intel/i40e build   
+   37  sudo meson setup  -Dexamples=l2fwd,l3fwd,l3fwd-power -Denable_drivers=/net/intel/i40e build   
+   38  sudo ninja -C build install 
+   39  clear
+   40  ls
+   41  tree build
+   42  clear
+   43  ls
+   44  history
+student_test@b3:~/dpdk$ 
+
+
+------------------------
+avevo problema su b3 
+
+main _ start iteration over lcore_id(s)!------------------
+main _ Initializing rx queues on lcore 0 ... 
+main _ initializing rxq=0,0,0 
+main _ initializing rxq=1,0,0 
+
+MLX4: net_mlx4: 0x65186361bdc0: cannot attach flow rules (code 95, "Operation not supported"), flow error type 2, cause 0x17d5e5f80, message: flow rule rejected by device
+EAL: Error - exiting with code: 1
+main _ rte_eth_dev_start: err=-95, port=0
+student_test@b3:~/dpdk$ 
+
+
+
+
+student_test@b3:~/dpdk$ w
+ 13:45:54 up 8 min,  1 user,  load average: 1,30, 1,12, 0,60
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
+student_ pts/0    10.30.3.226      13:39    2.00s  0.12s  0.01s w
+student_test@b3:~/dpdk$ who
+student_test pts/0        2026-12-15 13:39 (10.30.3.226)
+student_test@b3:~/dpdk$ last | less
+student_test@b3:~/dpdk$ ls /etc/modprobe.d/mlnx
+mlnx-bf.conf  mlnx.conf     
+student_test@b3:~/dpdk$ ls /etc/modprobe.d/mlnx
+mlnx-bf.conf  mlnx.conf     
+student_test@b3:~/dpdk$ ls /etc/modprobe.d/mlnx
+ls: cannot access '/etc/modprobe.d/mlnx': No such file or directory
+student_test@b3:~/dpdk$ lsmod | grep -i mlx
+mlx4_ib               294912  0
+mlx4_en               188416  0
+mlx5_ib               499712  0
+ib_uverbs             196608  2 mlx4_ib,mlx5_ib
+macsec                 77824  1 mlx5_ib
+ib_core               516096  3 mlx4_ib,ib_uverbs,mlx5_ib
+mlx5_core            2514944  1 mlx5_ib
+mlxfw                  36864  1 mlx5_core
+psample                16384  1 mlx5_core
+tls                   155648  1 mlx5_core
+pci_hyperv_intf        12288  1 mlx5_core
+mlx4_core             491520  2 mlx4_ib,mlx4_en
+
+
+student_test@b3:~/dpdk$ lsmod | grep -i mlx
+mlx4_ib               294912  0
+mlx4_en               188416  0
+mlx5_ib               499712  0
+ib_uverbs             196608  2 mlx4_ib,mlx5_ib
+macsec                 77824  1 mlx5_ib
+ib_core               516096  3 mlx4_ib,ib_uverbs,mlx5_ib
+mlx5_core            2514944  1 mlx5_ib
+mlxfw                  36864  1 mlx5_core
+psample                16384  1 mlx5_core
+tls                   155648  1 mlx5_core
+pci_hyperv_intf        12288  1 mlx5_core
+mlx4_core             491520  2 mlx4_ib,mlx4_en
+student_test@b3:~/dpdk$ sudo modprobe -r mlx4_ib 
+student_test@b3:~/dpdk$ sudo modprobe -r mlx4_en 
+student_test@b3:~/dpdk$ sudo modprobe -r mlx4_core
+
+
+student_test@b3:~/dpdk$ sudo modprobe mlx
+mlx4_core       mlx5_vdpa       mlx90635        mlxreg-io       mlxsw_minimal
+mlx4_en         mlx5-vfio-pci   mlx-platform    mlxreg-lc       mlxsw_pci
+mlx4_ib         mlx90614        mlxreg-fan      mlxsw_core      mlxsw_spectrum
+mlx5_dpll       mlx90632        mlxreg-hotplug  mlxsw_i2c       mlx_wdt
+
+
+
+-----------------
+
+avevo problema pacchetti ipv6 spurious : 
+
+
+		printf("is ipv6 fwd \n");
+
+
+tudent_test@b3:~/dpdk$ systemctl status lldpd.service 
+● lldpd.service - LLDP daemon
+     Loaded: loaded (/lib/systemd/system/lldpd.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2026-12-15 13:38:42 CET; 6min ago
+       Docs: man:lldpd(8)
+   Main PID: 4119 (lldpd)
+      Tasks: 2 (limit: 303644)
+     Memory: 2.3M
+        CPU: 90ms
+     CGroup: /system.slice/lldpd.service
+             ├─4119 "lldpd: monitor. "
+             └─4161 "lldpd: connected to dputest."
+
+dic 15 13:40:49 b3 lldpd[4161]: removal request for address of fe80::cc96:87ff:fed5:2ab9%25, but no knowledge of it
+dic 15 13:40:51 b3 lldpd[4161]: removal request for address of fe80::1080:59ff:febe:e3c7%27, but no knowledge of it
+dic 15 13:40:54 b3 lldpd[4161]: removal request for address of fe80::487b:1eff:fe5c:70e7%29, but no knowledge of it
+dic 15 13:40:58 b3 lldpd[4161]: removal request for address of fe80::6483:c5ff:fead:2302%31, but no knowledge of it
+dic 15 13:41:06 b3 lldpd[4161]: removal request for address of fe80::64d8:8cff:fe73:5b59%33, but no knowledge of it
+dic 15 13:41:20 b3 lldpd[4161]: removal request for address of fe80::439:bdff:fe43:9dc4%39, but no knowledge of it
+dic 15 13:41:46 b3 lldpd[4161]: removal request for address of fe80::c9b:3dff:fe8e:5603%45, but no knowledge of it
+dic 15 13:42:39 b3 lldpd[4161]: removal request for address of fe80::7085:6eff:fed7:48dd%59, but no knowledge of it
+dic 15 13:43:40 b3 lldpd[4161]: removal request for address of fe80::ccf1:ffff:fe5a:3768%75, but no knowledge of it
+dic 15 13:44:41 b3 lldpd[4161]: removal request for address of fe80::5c1c:a4ff:fea2:7c2b%93, but no knowledge of it
+student_test@b3:~/dpdk$ sudo systemctl stop lldpd.service 
+student_test@b3:~/dpdk$ sudo systemctl disable lldpd.service 
+Synchronizing state of lldpd.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable lldpd
+Removed /etc/systemd/system/multi-user.target.wants/lldpd.service.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

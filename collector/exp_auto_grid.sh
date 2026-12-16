@@ -32,18 +32,43 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 
 ##  ##  ##  
-### --- UNIPI whiskey-lace config:
-### --- Server B Access --- --- --- --- 
-SERVER_B_USER="carlon"
-SERVER_B_HOST="lace"
-SERVER_B_SCRIPT_DIR="/home/carlon/test/dpdk-tester/generator/"
-### --- Server A Configuration (whiskey) --- --- 
-##  L3FWD_PATH="/home/carlon/dpdk/build/examples/dpdk-l3fwd-power"
-L3FWD_PATH="${SCRIPT_DIR}/../../dpdk/build/examples/dpdk-l3fwd-power"
+#   ### --- UNIPI whiskey-lace config:
+#   ### --- Server B Access --- --- --- --- 
+#   SERVER_B_USER="carlon"
+#   SERVER_B_HOST="lace"
+#   SERVER_B_SCRIPT_DIR="/home/carlon/test/dpdk-tester/generator/"
+#   ### --- Server A Configuration (whiskey) --- --- 
+#   ##  L3FWD_PATH="/home/carlon/dpdk/build/examples/dpdk-l3fwd-power"
+#   L3FWD_PATH="${SCRIPT_DIR}/../../dpdk/build/examples/dpdk-l3fwd-power"
+#   RAPL_SCRIPT="${SCRIPT_DIR}/run_rapl.sh"
+#   RESULTS_DIR="${SCRIPT_DIR}/res" 
+#   MEASUREMENT_DURATION=10
+#   MAX_BITRATE=400000000000  # 40 Gbps in bits/sec
+
+
+
+
+
+##  ##  ##  
+### --- 100Gb b2-b3 config:
+### --- Server b3 Access --- --- --- --- 
+SERVER_B_USER="student_test"
+SERVER_B_HOST="b3"
+SERVER_B_SCRIPT_DIR="/home/student_test/test/dpdk-tester/generator/"
+### --- Server A Configuration (b2) --- --- 
+L3FWD_PATH="/home/student_test/dpdk/build/examples/dpdk-l3fwd-power"
 RAPL_SCRIPT="${SCRIPT_DIR}/run_rapl.sh"
 RESULTS_DIR="${SCRIPT_DIR}/res" 
 MEASUREMENT_DURATION=10
-MAX_BITRATE=400000000000  # 40 Gbps in bits/sec
+MAX_BITRATE=1200000000000  # 40 Gbps in bits/sec
+
+
+
+
+
+
+
+
 
 
 

@@ -281,10 +281,34 @@ static volatile bool force_quit = false;
 
 
 /* MAC addresses lace-whiskey*/
-static struct rte_ether_addr src_mac_b0 = {{0x68, 0x05, 0xca, 0x34, 0x85, 0xa8}};   //lace enp4s0f1np0 i40e0
-static struct rte_ether_addr src_mac_b1 = {{0x68, 0x05, 0xca, 0x34, 0x85, 0xa9}};   //lace enp4s0f1np1 i40e1
-static struct rte_ether_addr dst_mac_a0 = {{0x68, 0x05, 0xca, 0x34, 0x87, 0x10}};   //whiskey enp4s0f1np0 i40e0
-static struct rte_ether_addr dst_mac_a1 = {{0x68, 0x05, 0xca, 0x34, 0x87, 0x11}};   //whiskey enp4s0f1np0 i40e1
+//  static struct rte_ether_addr src_mac_b0 = {{0x68, 0x05, 0xca, 0x34, 0x85, 0xa8}};   //lace enp4s0f1np0 i40e0
+//  static struct rte_ether_addr src_mac_b1 = {{0x68, 0x05, 0xca, 0x34, 0x85, 0xa9}};   //lace enp4s0f1np1 i40e1
+//  static struct rte_ether_addr dst_mac_a0 = {{0x68, 0x05, 0xca, 0x34, 0x87, 0x10}};   //whiskey enp4s0f1np0 i40e0
+//  static struct rte_ether_addr dst_mac_a1 = {{0x68, 0x05, 0xca, 0x34, 0x87, 0x11}};   //whiskey enp4s0f1np0 i40e1
+
+
+
+/* MAC addresses b3 generator, b2 forwarder*/
+static struct rte_ether_addr src_mac_b0 = {{0xb8, 0xce, 0xf6, 0xe5, 0x52, 0x22}};   //lace enp4s0f1np0 i40e0
+static struct rte_ether_addr src_mac_b1 = {{0xb8, 0xce, 0xf6, 0xe5, 0x52, 0x23}};   //lace enp4s0f1np1 i40e1
+static struct rte_ether_addr dst_mac_a0 = {{0xb8, 0xce, 0xf6, 0xe5, 0x6f, 0xea}};   //whiskey enp4s0f1np0 i40e0
+static struct rte_ether_addr dst_mac_a1 = {{0xb8, 0xce, 0xf6, 0xe5, 0x6f, 0xeb}};   //whiskey enp4s0f1np0 i40e1
+
+
+//  b2 (10.30.7.41)
+//  b3 (10.30.7.42)
+//  Port 0 (enp175s0f0np0): 10.10.0.1/24 (b3) <-> 10.10.0.2/24 (dputest)
+//  Port 1 (enp175s0f1np1): 10.10.1.1/24 (b3) <->  10.10.1.2/24 (dputest)
+//  //  b3 : 
+//  //      6: enp175s0f0np0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+//  //          link/ether b8:ce:f6:e5:52:22 brd ff:ff:ff:ff:ff:ff
+//  //      7: enp175s0f1np1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+//  //          link/ether b8:ce:f6:e5:52:23 brd ff:ff:ff:ff:ff:ff
+//  //  b2 : 
+//  //      6: enp175s0f0np0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+//  //          link/ether b8:ce:f6:e5:6f:ea brd ff:ff:ff:ff:ff:ff
+//  //      7: enp175s0f1np1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+//  //          link/ether b8:ce:f6:e5:6f:eb brd ff:ff:ff:ff:ff:ff
 
 
 /* IP configuration */
